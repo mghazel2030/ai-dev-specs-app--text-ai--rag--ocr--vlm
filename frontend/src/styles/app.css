@@ -1,0 +1,146 @@
+/**
+ * @file app.css
+ * @overview Existing frontend/src/styles/app.css module retained for the final capstone release.
+ * @tableOfContents Styles, module declarations, or exported interfaces
+ * @updated 2026-10-08 11:41 PDT
+ * @author M. Ghazel
+ * @submission AI DevSpecs App - Capstone Project: Software Development Bootcamp.
+ */
+/**
+ * AI DevSpecs application layout — Step-01
+ * Author: M. Ghazel | Updated: 2026-10-04
+ * Sections: header; shell/sidebar; dashboard; cards; mobile breakpoint.
+ */
+.app{min-height:100vh}.app-header{display:flex;justify-content:space-between;gap:24px;align-items:center;padding:24px clamp(20px,4vw,56px);background:var(--surface);border-bottom:1px solid var(--border)}.app-header h1{margin:3px 0 0;font-size:clamp(1.55rem,3vw,2.2rem)}.eyebrow{margin:0;color:var(--accent);font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.stage-badge{white-space:nowrap;padding:8px 12px;border:1px solid #9bc8df;border-radius:999px;background:var(--blue);font-weight:700}.app__shell{display:grid;grid-template-columns:230px minmax(0,1fr);max-width:1440px;margin:auto}.sidebar{padding:28px 18px;border-right:1px solid var(--border);min-height:calc(100vh - 96px)}.sidebar ul{list-style:none;margin:0;padding:0}.sidebar li+li{margin-top:8px}.nav-item{width:100%;padding:11px 12px;text-align:left;border:1px solid transparent;border-radius:8px;background:transparent}.nav-item--active{background:#fff;border-color:var(--border);font-weight:800}.nav-item:disabled{color:#789087}.app__main{padding:clamp(24px,4vw,54px)}.dashboard{max-width:1050px;margin:auto}.hero{padding:clamp(24px,4vw,44px);background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow)}.hero h2{margin:8px 0 12px;font-size:clamp(1.7rem,4vw,2.8rem)}.hero p:last-child,.feature-card p{color:var(--muted);line-height:1.65}.section-heading{display:flex;justify-content:space-between;align-items:end;margin:38px 0 16px}.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.feature-card{padding:20px;background:#fff;border:1px solid var(--border);border-radius:12px}.feature-card__top{display:flex;justify-content:space-between;gap:16px}.feature-card h3{margin:0}.feature-card__top span{padding:4px 8px;border-radius:999px;background:#f4faf7;font-size:.75rem;font-weight:800}
+@media(max-width:760px){.app-header{align-items:flex-start;flex-direction:column}.app__shell{grid-template-columns:1fr}.sidebar{min-height:auto;border-right:0;border-bottom:1px solid var(--border)}.sidebar ul{display:flex;gap:8px;overflow-x:auto}.sidebar li+li{margin-top:0}.nav-item{white-space:nowrap}.feature-grid{grid-template-columns:1fr}.section-heading{align-items:flex-start;flex-direction:column}}
+
+/* Step-02: live frontend/backend status */
+.api-status{display:flex;justify-content:space-between;gap:20px;align-items:center;margin:24px 0;padding:18px 20px;background:#fff;border:1px solid var(--border);border-radius:12px}
+.api-status h3{margin:4px 0}.api-status p:last-child{margin:4px 0 0;color:var(--muted)}
+.api-status__badge{padding:6px 10px;border-radius:999px;font-size:.75rem;font-weight:800;text-transform:capitalize}
+.api-status__badge--checking{background:#fff6d8}
+.api-status__badge--connected{background:#e3f7eb}
+.api-status__badge--unavailable{background:#fde9e7}
+
+
+/* Step-03: MongoDB-backed project management */
+.project-manager{margin:1.25rem 0 1.75rem;padding:1.25rem;border:1px solid var(--border,#bfd8ce);border-radius:14px;background:#fff}
+.project-form{display:grid;grid-template-columns:2fr 1fr;gap:1rem;margin:1rem 0 1.25rem}
+.project-form label{display:flex;flex-direction:column;gap:.4rem;font-weight:700}
+.project-form .wide{grid-column:1/-1}
+.project-form input,.project-form select,.project-form textarea{font:inherit;padding:.7rem;border:1px solid #b8cec6;border-radius:8px;background:#fff}
+.project-form textarea{min-height:80px;resize:vertical}
+.form-actions,.project-actions{display:flex;gap:.6rem;align-items:center}
+.project-form button,.project-actions button{border:0;border-radius:8px;padding:.65rem .9rem;font-weight:700;cursor:pointer;background:#0d6653;color:#fff}
+.project-form button.secondary,.project-actions button.secondary{background:#e9f4f0;color:#123b32}
+.project-actions button.danger{background:#8a2f2f}
+.project-list{display:grid;gap:.75rem}
+.project-card{display:flex;justify-content:space-between;gap:1rem;padding:1rem;border:1px solid #d1e0da;border-radius:10px}
+.project-card h3{margin:.15rem 0 .4rem}
+.project-card p{margin:.2rem 0 .5rem}
+.error-banner{padding:.75rem;border-radius:8px;background:#fff0f0;color:#7d2424}
+.empty-state{padding:1rem;background:#f5faf8;border-radius:8px}
+@media(max-width:700px){.project-form{grid-template-columns:1fr}.project-form .wide{grid-column:auto}.project-card{flex-direction:column}.project-actions{align-self:flex-start}}
+
+/* Step-04 authentication and file management */
+.workspace-card{background:#fff;border:1px solid #b9d9cd;border-radius:12px;padding:1.25rem;margin:1rem 0}.auth-form,.file-form{display:grid;gap:.75rem}.auth-form label{display:grid;gap:.3rem;font-weight:600}.auth-form input,.file-form input{padding:.7rem;border:1px solid #aacbc0;border-radius:6px}.file-form{grid-template-columns:1fr auto;align-items:end}.file-list{display:grid;gap:.65rem;margin-top:1rem}.file-row{display:flex;justify-content:space-between;gap:1rem;align-items:center;border-top:1px solid #dceae5;padding-top:.7rem}.file-row small{display:block;color:#567}.file-row button{margin-left:.4rem}.secondary-button,.link-button{background:#eef7f4;color:#173b32}.danger-button{background:#fff0ed;color:#7b241c}.error-text{color:#9b2c20;font-weight:600}
+
+/* Step-05 — Python AI / NLP workspace */
+.ai-workspace__heading{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start}.ai-form{display:grid;gap:1rem;margin-top:1rem}.ai-form label{display:grid;gap:.4rem;font-weight:700}.ai-form select,.ai-form textarea{width:100%;border:1px solid #a9cfc1;border-radius:8px;padding:.75rem;background:#fff;color:#0d332c;font:inherit}.ai-form textarea{resize:vertical}.ai-result{margin-top:1rem;padding:1rem;border:1px solid #b9d9ce;border-radius:10px;background:#f8fffc}.ai-result__meta,.workspace-note,.notice-text{color:#58766f}.ai-result__answer{white-space:pre-wrap;line-height:1.55;margin-top:.75rem}
+
+
+/* Step-11 final production presentation: section separation, readable controls, accessibility. */
+html{scroll-behavior:smooth;scroll-padding-top:1rem}
+body{background:linear-gradient(145deg,#edf8fd 0%,#eef9f2 55%,#f5fbff 100%);color:#17372f;font-size:16px;line-height:1.55}
+.app-header{background:linear-gradient(120deg,#e6f5ff,#e5f6ed);border-bottom:2px solid #a6c9d4}
+.header-subtitle{margin:.25rem 0 0;color:#315e61}
+.step-badge{padding:.55rem .8rem;border-radius:999px;border:1px solid #6cabb3;background:#fff;color:#164d52;font-weight:800}
+.app__shell{max-width:1560px;grid-template-columns:235px minmax(0,1fr)}
+.sidebar{background:#eaf6f5;border-right:2px solid #b0d3ce}
+.sidebar .nav-item{display:block;text-decoration:none;color:#164a43;font-weight:650;padding:.7rem .8rem;border:1px solid transparent;border-radius:9px}
+.sidebar .nav-item:hover,.sidebar .nav-item:focus-visible{background:white;border-color:#7fb6a8}
+.app__main{min-width:0;padding:clamp(16px,3vw,42px)}
+.dashboard{max-width:1100px}
+.hero{background:linear-gradient(130deg,#f4fcff,#effbf4);border:2px solid #9fc8c8}
+.hero h2{max-width:850px;line-height:1.16}
+.hero p{max-width:900px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.65rem;margin:1.4rem 0}
+.hero-actions a{background:#145e55;color:white;padding:.7rem 1rem;border-radius:10px;font-weight:750;text-decoration:none}
+.hero-actions a:nth-child(2){background:#d8ecf5;color:#123e55;border:1px solid #8bb8cc}
+.hero-actions a:nth-child(3){background:#e2f3e9;color:#1a5942;border:1px solid #9cc8b1}
+.hero-caveat{font-size:.92rem;color:#475f5a!important}
+.tool-section{margin:1.3rem 0 1.8rem;padding:clamp(12px,2vw,24px);border:2px solid #b0d1d3;border-radius:18px;background:#f5fbff;box-shadow:0 6px 20px rgba(20,80,90,.06);scroll-margin-top:18px;min-width:0}
+.tool-section:nth-of-type(even){background:#f1fbf6;border-color:#b1d5c2}
+.tool-intro{padding:.1rem .2rem .8rem;border-bottom:1px solid #bdd5d4;margin-bottom:1rem}
+.tool-intro h2{font-size:clamp(1.15rem,2vw,1.45rem);margin:.2rem 0}
+.tool-intro p{margin:.25rem 0;color:#365d58}
+.tool-section .workspace-card{margin:1rem 0 0;border:1px solid #9ebfba;box-shadow:0 3px 10px rgba(30,70,60,.05)}
+button,input,select,textarea{max-width:100%;font-size:1rem}
+button:not(:disabled){cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #2476a1;outline-offset:3px}
+.app-footer{display:flex;flex-wrap:wrap;gap:.55rem 1.5rem;justify-content:space-between;align-items:center;padding:1.5rem clamp(20px,4vw,56px);background:#dff1ee;border-top:2px solid #9ac3bd;color:#1b5048}
+.app-footer small{width:100%;color:#42655e}
+.back-to-top{position:fixed;bottom:1.1rem;right:1.1rem;z-index:30;background:#135e55;color:#fff;text-decoration:none;padding:.65rem .9rem;border:2px solid #fff;border-radius:999px;box-shadow:0 6px 22px #173f3940;font-weight:800}
+.back-to-top:hover{background:#0c453f}
+.skip-link{position:absolute;left:1rem;top:-5rem;background:#fff;color:#123d4a;padding:.6rem 1rem;z-index:100}
+.skip-link:focus{top:.4rem}
+@media(max-width:800px){.app__shell{grid-template-columns:1fr}.sidebar{min-height:auto;border-right:0;border-bottom:2px solid #b0d3ce;padding:12px}.sidebar ul{display:flex;overflow-x:auto;gap:6px}.sidebar li+li{margin:0}.sidebar .nav-item{white-space:nowrap}.app-header{flex-direction:column;align-items:flex-start}.tool-section{padding:12px}.app-footer{flex-direction:column;align-items:flex-start}.back-to-top{bottom:.6rem;right:.6rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Step-13 UX refinement | Updated 2026-10-14 10:14 PDT | Author M. Ghazel */
+.app-brand{display:flex;align-items:center;gap:1.2rem;min-width:0}.app-logo{width:84px;height:84px;object-fit:cover;border-radius:18px;border:2px solid #9bcbd1;box-shadow:0 4px 12px #12495b24;flex-shrink:0}.app-header{gap:1.25rem}.app-header .header-subtitle{max-width:650px;line-height:1.5;font-size:1rem}
+.workflow-group{background:#fff;border:1.5px solid #a7cac7;border-radius:14px;padding:1rem 1.1rem;margin-top:1rem}.workflow-group:nth-of-type(2){background:#f1f9ff}.workflow-group h4{font-size:1.08rem;margin:0;color:#164c55}.workflow-group .workflow-steps{margin-bottom:0}
+.auth-action{justify-self:end;min-width:130px}.success-button,.blue-button,.danger-button,.project-actions button.secondary,.project-actions button.danger{border-radius:9px!important;border:1.5px solid transparent!important;padding:.62rem 1.05rem!important;font-weight:750!important;transition:background .15s,box-shadow .15s,transform .15s}
+.success-button,.project-actions button.secondary{background:#136a50!important;border-color:#0d543f!important;color:#fff!important}.success-button:hover:not(:disabled),.project-actions button.secondary:hover:not(:disabled){background:#0a4c3a!important;box-shadow:0 3px 10px #124e3b35}
+.blue-button{background:#1b608d!important;border-color:#164d72!important;color:#fff!important}.blue-button:hover:not(:disabled){background:#12496c!important}
+.danger-button,.project-actions button.danger{background:#aa3333!important;border-color:#842222!important;color:#fff!important}.danger-button:hover:not(:disabled),.project-actions button.danger:hover:not(:disabled){background:#842020!important}
+.rag-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin:1rem 0}.rag-actions button{width:auto!important;flex:none!important}.tool-section button:disabled{opacity:.55;cursor:not-allowed}.tool-section .workspace-card{padding:clamp(16px,2.3vw,25px)}.tool-intro p{font-size:1rem;line-height:1.65}.workspace-note{line-height:1.65}.tool-guide{background:#eff9f3;border:2px solid #a2cdb2}.tool-section{box-shadow:0 6px 18px #214c4c12}
+@media(max-width:600px){.app-brand{align-items:flex-start;gap:.75rem}.app-logo{width:58px;height:58px}.app-header h1{font-size:1.65rem}.workflow-group{padding:.75rem}.rag-actions button{flex:1 1 100%!important}.file-form{grid-template-columns:1fr}.file-row{flex-wrap:wrap}.auth-action{min-width:110px}}
+
+/* Compact OCR/VLM actions while preserving input sizing. */
+.tool-section:has(#nonexistent){}
+.workspace-card:has(button.blue-button) .ai-form{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
+.workspace-card:has(button.blue-button) .ai-form button{width:auto;flex:none;min-width:150px}
+.workspace-card:has(button.blue-button) .ai-form label{flex:1 1 100%}
+.workspace-card:has(button.success-button[type="submit"]) .ai-form>button{width:fit-content;min-width:190px}
+
+/* Step-14: accessible, spacious presentation and distinct output panels. */
+body{color:#153c39;font-size:16px}
+.app-logo{width:118px;height:100px;object-fit:contain;background:#fff;border-radius:12px}
+.workspace-guidance{margin:.85rem 0 1.25rem;padding:1rem 1.3rem 1rem 2.3rem;background:#edf8f3;border:1.5px solid #a3cabb;border-radius:12px;line-height:1.75}
+.workspace-guidance li+li{margin-top:.35rem}
+.workspace-card .ai-result{margin-top:1.25rem;padding:1.25rem;border:2px solid #5f9fa7;border-left:6px solid #167b77;border-radius:14px;background:#e9f7fc;box-shadow:0 3px 12px #234d5717;overflow-wrap:anywhere}
+.workspace-card .ai-result:nth-of-type(even){background:#edf9f1}
+.ai-result .eyebrow,.ai-result h4{color:#104e5c;font-weight:800;font-size:1.02rem}
+.file-row{gap:.75rem;padding:.9rem .5rem;border-bottom:1px solid #c3d7d2}
+.file-row>div:last-child{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.file-row .success-button{min-width:105px}
+.rag-field{display:block;margin:1rem 0;max-width:100%}
+.rag-field select,.rag-field textarea{display:block;width:100%;margin-top:.45rem;box-sizing:border-box;min-height:45px}
+.rag-field textarea{min-height:96px;resize:vertical}
+.rag-index-action{margin:.5rem 0 1.15rem}
+.rag-index-action button{background:#155c75;color:#fff;border:1px solid #12465b;border-radius:9px;padding:.65rem 1.15rem;font-weight:750}
+.status-guidance{margin:.5rem 0 0;padding-left:1.4rem;line-height:1.6}
+@media(max-width:600px){.app-logo{width:78px;height:70px}.workspace-guidance{padding:.75rem .85rem .75rem 1.65rem}.file-row>div:last-child{width:100%}}
+
+/* Step-15: readable typography, responsive logo, and cold-start states. */
+.app-logo{width:clamp(125px,12vw,170px)!important;height:clamp(120px,12vw,170px)!important;object-fit:contain!important;background:#fff;padding:5px}
+.app-header h1{line-height:1.18}.hero-tools{padding-left:1.5rem;line-height:1.8;font-size:1.05rem;color:#173f46}
+.startup-notice,.startup-error,.startup-ready{border-radius:12px;padding:1rem 1.15rem;font-size:1rem;line-height:1.55;border:2px solid #9cbec8}
+.startup-notice{background:#fff8e6;color:#573e13;border-color:#d3ac62}.startup-error{background:#fff0ee;color:#702e2b;border-color:#c88079}.startup-ready{background:#eaf7f0;color:#184c3a;border-color:#87b9a1}
+.connection-panel .connection-list li{border-width:2px}.connection-panel button{min-height:42px}
+@media(max-width:650px){.app-logo{width:110px!important;height:110px!important}.app-brand{align-items:center}.hero-tools{font-size:1rem}}
+
+/* Step-16 | 2026-10-19 | M. Ghazel | High-contrast readiness and OCR actions. */
+.app-logo{width:clamp(175px,22vw,245px)!important;height:auto!important;max-height:175px;object-fit:contain!important;padding:7px!important;border:2px solid #8ab7b1}
+.wake-controls{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin:1rem 0}
+.wake-controls button{width:auto!important;min-width:235px}
+.wake-link{display:inline-flex;align-items:center;min-height:42px;padding:.5rem .9rem;border:2px solid #397b9c;border-radius:10px;background:#eff8fd;color:#114a6c;font-weight:750;text-decoration:none}
+.wake-link:hover{background:#d7edf8;text-decoration:underline}
+.ocr-actions{display:flex;justify-content:flex-end;align-items:center;gap:.85rem;flex-wrap:wrap;margin:1rem 0}
+.ocr-actions button{flex:0 0 auto!important;width:auto!important;min-width:175px;border-width:2px!important}
+.ocr-actions button:disabled{opacity:.6}
+.tool-section:has(.ocr-actions) label{display:block;font-size:1rem;font-weight:700;line-height:1.6}
+.tool-section:has(.ocr-actions) select{display:block;width:100%;min-height:48px;margin-top:.5rem;padding:.7rem .85rem;font-size:1rem;line-height:1.5;border:2px solid #8fb8b4;border-radius:9px}
+.tool-section p,.tool-section li{line-height:1.65}
+@media(max-width:650px){.app-logo{width:150px!important;max-height:120px}.ocr-actions button,.wake-controls button,.wake-link{width:100%!important;justify-content:center}}

@@ -1,0 +1,65 @@
+services:
+  - type: web
+    runtime: node
+    name: ai-devspecs-api
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/v1/system/health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CLIENT_ORIGIN
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB_NAME
+        value: ai_devspecs
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_EXPIRES_IN
+        value: 2h
+      - key: MAX_UPLOAD_BYTES
+        value: 10485760
+      - key: AI_SERVICE_URL
+        sync: false
+      - key: AI_REQUEST_TIMEOUT_MS
+        value: 60000
+
+  - type: web
+    runtime: python
+    name: ai-devspecs-ai
+    rootDir: ai-service
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: AI_SERVICE_ENV
+        value: production
+      - key: AI_PROVIDER
+        value: openrouter
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: OPENROUTER_VISION_MODEL
+        sync: false
+      - key: OPENROUTER_MODEL
+        value: google/gemma-4-31b-it:free
+      - key: OPENROUTER_EMBEDDING_MODEL
+        value: baai/bge-m3
+      - key: OPENROUTER_BASE_URL
+        value: https://openrouter.ai/api/v1
+      - key: AI_REQUEST_TIMEOUT_SECONDS
+        value: 45
+
+  - type: web
+    runtime: static
+    name: ai-devspecs-app
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: VITE_API_BASE_URL
+        sync: false

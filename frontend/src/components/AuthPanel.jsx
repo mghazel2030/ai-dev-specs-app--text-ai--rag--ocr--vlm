@@ -1,0 +1,10 @@
+/**
+ * @file AuthPanel.jsx
+ * @overview Existing frontend/src/components/AuthPanel.jsx module retained for the final capstone release.
+ * @tableOfContents AuthPanel(...); submit(...)
+ * @updated 2026-10-14 10:14 PDT
+ * @author M. Ghazel
+ * @submission AI DevSpecs App - Capstone Project: Software Development Bootcamp.
+ */
+/** @file AuthPanel.jsx @overview Register/login/logout UI for authentication. */
+import {useState} from "react";import {login,register,setToken} from "../services/api.js";export default function AuthPanel({user,onAuthenticated,onLogout}){const[mode,setMode]=useState("login"),[form,setForm]=useState({name:"",email:"",password:""}),[error,setError]=useState("");if(user)return <section className="workspace-card"><p className="eyebrow">Secure session</p><h3>Signed in</h3><p><strong>{user.name?.replace(/^Step\s*0?4\s*/i, "")}</strong> · {user.email}</p><button className="danger-button auth-action" onClick={()=>{setToken(null);onLogout()}}>Sign out</button></section>;async function submit(e){e.preventDefault();setError("");try{const result=(mode==="register"?await register(form):await login(form)).data;setToken(result.token);onAuthenticated(result.user)}catch(err){setError(err.message)}}return <section className="workspace-card"><p className="eyebrow">Authentication</p><h3>{mode==="login"?"Sign in":"Create account"}</h3><form className="auth-form" onSubmit={submit}>{mode==="register"&&<label>Name<input value={form.name} onChange={e=>setForm({...form,name:e.target.value})}/></label>}<label>Email<input type="email" value={form.email} onChange={e=>setForm({...form,email:e.target.value})}/></label><label>Password<input type="password" value={form.password} onChange={e=>setForm({...form,password:e.target.value})}/></label>{error&&<p className="error-text">{error}</p>}<button className="auth-action success-button" type="submit">{mode==="login"?"Sign in":"Register"}</button></form><button className="link-button" onClick={()=>setMode(mode==="login"?"register":"login")}>{mode==="login"?"Need an account? Register":"Already registered? Sign in"}</button></section>}

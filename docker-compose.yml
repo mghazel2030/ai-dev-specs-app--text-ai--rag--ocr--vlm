@@ -1,0 +1,9 @@
+# AI DevSpecs App
+# Docker Compose placeholder for Step-00.
+#
+# Planned services:
+# - frontend
+# - backend
+# - ai-service
+#
+# Service definitions will be added only when those services are implemented.
